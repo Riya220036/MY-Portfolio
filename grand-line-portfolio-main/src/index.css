@@ -1,0 +1,203 @@
+@import "@fontsource/bebas-neue";
+@import "@fontsource/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One Piece × Game Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Ocean & Sky */
+    --background: 210 80% 8%;
+    --foreground: 45 20% 95%;
+
+    /* Deep Sea */
+    --card: 210 70% 12%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 210 70% 10%;
+    --popover-foreground: 45 20% 95%;
+
+    /* Gold Accent - Treasure */
+    --primary: 42 90% 55%;
+    --primary-foreground: 210 80% 8%;
+
+    /* Ocean Blue */
+    --secondary: 200 80% 45%;
+    --secondary-foreground: 45 20% 95%;
+
+    /* Sunset Orange */
+    --accent: 25 95% 55%;
+    --accent-foreground: 210 80% 8%;
+
+    /* Muted Ocean */
+    --muted: 210 50% 20%;
+    --muted-foreground: 210 20% 60%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 45 20% 95%;
+
+    --border: 210 40% 25%;
+    --input: 210 40% 20%;
+    --ring: 42 90% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom Colors */
+    --ocean-deep: 210 80% 8%;
+    --ocean-surface: 200 70% 25%;
+    --ocean-light: 195 80% 45%;
+    --sky-gradient-start: 200 80% 35%;
+    --sky-gradient-end: 25 80% 50%;
+    --gold: 42 90% 55%;
+    --gold-glow: 42 100% 70%;
+    --sunset: 25 95% 55%;
+    --foam: 180 30% 90%;
+
+    /* Gradients */
+    --gradient-ocean: linear-gradient(180deg, hsl(200 80% 35%) 0%, hsl(210 80% 8%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(25 95% 55%) 0%, hsl(42 90% 55%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(42 90% 55%) 0%, hsl(42 100% 70%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(210 70% 15%) 0%, hsl(210 70% 10%) 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 0 30px hsl(42 90% 55% / 0.3);
+    --shadow-ocean: 0 10px 40px hsl(210 80% 8% / 0.8);
+    --shadow-card: 0 8px 32px hsl(210 80% 5% / 0.6);
+
+    --sidebar-background: 210 70% 10%;
+    --sidebar-foreground: 45 20% 95%;
+    --sidebar-primary: 42 90% 55%;
+    --sidebar-primary-foreground: 210 80% 8%;
+    --sidebar-accent: 200 80% 45%;
+    --sidebar-accent-foreground: 45 20% 95%;
+    --sidebar-border: 210 40% 25%;
+    --sidebar-ring: 42 90% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(42 90% 55%) 0%, hsl(42 100% 70%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-sunset {
+    background: linear-gradient(135deg, hsl(25 95% 55%) 0%, hsl(42 90% 55%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-ocean-gradient {
+    background: linear-gradient(180deg, hsl(200 80% 35%) 0%, hsl(210 80% 8%) 100%);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 30px hsl(42 90% 55% / 0.4), 0 0 60px hsl(42 90% 55% / 0.2);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(25 95% 55% / 0.4);
+  }
+
+  .card-glass {
+    background: linear-gradient(145deg, hsl(210 70% 15% / 0.8) 0%, hsl(210 70% 10% / 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(210 40% 30% / 0.5);
+  }
+
+  .anime-border {
+    border: 2px solid hsl(42 90% 55%);
+    box-shadow: inset 0 0 20px hsl(42 90% 55% / 0.1), 0 0 20px hsl(42 90% 55% / 0.2);
+  }
+
+  .speed-lines {
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      hsl(42 90% 55% / 0.1) 2px,
+      hsl(42 90% 55% / 0.1) 4px
+    );
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(210 80% 8%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(42 90% 55%) 0%, hsl(25 95% 55%) 100%);
+  border-radius: 4px;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+@keyframes wave {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-25px) translateY(5px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(42 90% 55% / 0.4); }
+  50% { box-shadow: 0 0 40px hsl(42 90% 55% / 0.6), 0 0 60px hsl(42 90% 55% / 0.3); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-wave {
+  animation: wave 8s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, hsl(42 90% 55% / 0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
